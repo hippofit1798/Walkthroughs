@@ -1,1 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Walkthroughs & Lab Writeups</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-hover: #1f2937;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --accent-soft: rgba(88, 166, 255, 0.14);
+      --easy: #3fb950;
+      --medium: #d29922;
+      --hard: #f85149;
+    }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    header h1 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      color: var(--muted);
+      margin-top: 0.35rem;
+      font-size: 0.95rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.6rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: var(--muted);
+    }
+
+    .filter-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.65rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .badge.easy { color: var(--easy); background: rgba(63, 185, 80, 0.14); }
+    .badge.medium { color: var(--medium); background: rgba(210, 153, 34, 0.14); }
+    .badge.hard { color: var(--hard); background: rgba(248, 81, 73, 0.14); }
+
+    .card h2 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+      color: var(--text);
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      flex: 1;
+      margin-bottom: 0.9rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    .empty {
+      display: none;
+      text-align: center;
+      color: var(--muted);
+      padding: 3rem 1rem;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+    }
+
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Walkthroughs &amp; Lab Writeups</h1>
+      <p>Exported single-file HTML walkthroughs for retired labs, Active Directory environments, and CTF challenges.</p>
+    </header>
+
+    <div class="controls">
+      <input
+        type="search"
+        id="search"
+        class="search-input"
+        placeholder="Search by title, platform, or tag..."
+        aria-label="Search walkthroughs"
+      />
+      <div class="filter-group" id="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="ad">Active Directory</button>
+        <button class="filter-btn" data-filter="linux">Linux</button>
+        <button class="filter-btn" data-filter="windows">Windows</button>
+        <button class="filter-btn" data-filter="web">Web</button>
+      </div>
+    </div>
+
+    <main class="grid" id="grid">
+      <!-- Example Walkthrough 1 -->
+      <a class="card" href="./boxes/forest-walkthrough.html" data-tags="ad windows kerberos">
+        <div class="card-top">
+          <span>2026-11-12</span>
+          <span class="badge easy">Easy</span>
+        </div>
+        <h2>Forest</h2>
+        <p>AS-REP roasting, BloodHound path analysis, and Exchange Windows Permissions abuse.</p>
+        <div class="tags">
+          <span class="tag">Active Directory</span>
+          <span class="tag">Windows</span>
+          <span class="tag">Kerberos</span>
+        </div>
+      </a>
+
+      <!-- Example Walkthrough 2 -->
+      <a class="card" href="./boxes/pivot-lab.html" data-tags="linux networking pivot">
+        <div class="card-top">
+          <span>2026-10-28</span>
+          <span class="badge medium">Medium</span>
+        </div>
+        <h2>Pivot Lab</h2>
+        <p>Multi-subnet pivoting with Ligolo-ng, internal service enumeration, and sudo misconfig escalation.</p>
+        <div class="tags">
+          <span class="tag">Linux</span>
+          <span class="tag">Pivoting</span>
+          <span class="tag">Ligolo-ng</span>
+        </div>
+      </a>
+
+      <!-- Example Walkthrough 3 -->
+      <a class="card" href="./boxes/cert-abuse.html" data-tags="ad windows adcs web">
+        <div class="card-top">
+          <span>2026-10-05</span>
+          <span class="badge hard">Hard</span>
+        </div>
+        <h2>Cert Abuse</h2>
+        <p>Web foothold leading to ADCS ESC1 template exploitation with Certipy.</p>
+        <div class="tags">
+          <span class="tag">Active Directory</span>
+          <span class="tag">ADCS</span>
+          <span class="tag">Web</span>
+        </div>
+      </a>
+    </main>
+
+    <div class="empty" id="empty">No walkthroughs match your current search or filter.</div>
+
+    <footer>
+      Published for educational and authorized lab testing purposes only.
+    </footer>
+  </div>
+
+  <script>
+    const searchInput = document.getElementById("search");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const cards = Array.from(document.querySelectorAll(".card"));
+    const emptyState = document.getElementById("empty");
+
+    let activeFilter = "all";
+
+    function updateList() {
+      const query = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const text = card.textContent.toLowerCase();
+        const tags = (card.dataset.tags || "").toLowerCase();
+        const matchesFilter = activeFilter === "all" || tags.includes(activeFilter);
+        const matchesQuery = !query || text.includes(query) || tags.includes(query);
+
+        const show = matchesFilter && matchesQuery;
+        card.style.display = show ? "flex" : "none";
+        if (show) visibleCount++;
+      });
+
+      emptyState.style.display = visibleCount === 0 ? "block" : "none";
+    }
+
+    searchInput.addEventListener("input", updateList);
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        updateList();
+      });
+    });
+  </script>
+</body>
+</html>
